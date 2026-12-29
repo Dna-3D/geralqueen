@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext.jsx'
+import PageSeo from '../components/PageSeo.jsx'
+import SchoolCrest from '../components/SchoolCrest.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
 export default function LoginPage() {
@@ -27,10 +29,16 @@ export default function LoginPage() {
       setLoading(false)
     }
   }
-  return <div className="auth-page-shell"><main className="auth-page">
+  return <div className="auth-page-shell">
+    <PageSeo
+    title="Student, Parent & Staff Login"
+    description="Sign in to the Geralqueen International School portal to manage school services or access student and parent results."
+    noIndex
+    />
+    <main className="auth-page">
     <div className="auth-side">
       <Link to="/" className="auth-back"><ArrowLeft size={16} /> Back to Geralqueen</Link>
-      <div className="auth-brand"><span className="brand-mark"><GraduationCap size={24} /></span><span><b>GERALQUEEN</b><small>INTERNATIONAL SCHOOL</small></span></div>
+    <div className="auth-brand"><SchoolCrest className="brand-crest" /><span><b>GERALQUEEN</b><small>INTERNATIONAL SCHOOL</small></span></div>
       <div className="auth-message"><span className="eyebrow eyebrow-gold">FROM CRADLE TO CROWN</span><h1>Every learner<br />has a story<br /><em>worth celebrating.</em></h1><p>A secure place for the people who make that story possible.</p></div>
       <div className="auth-side-bottom"><span>01</span> LEARN WITH INTENTION <i /> GROW WITH CONFIDENCE</div>
     </div>

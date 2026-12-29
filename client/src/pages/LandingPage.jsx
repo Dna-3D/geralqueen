@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, BookOpenCheck, Check, ChevronRight, KeyRound, ShieldCheck, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo.jsx'
 import PortalHeader from '../components/PortalHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
@@ -13,6 +14,11 @@ const formattedPinPrice = new Intl.NumberFormat('en-NG').format(pinPrice)
 
 export default function LandingPage() {
   return <div className="landing-page">
+    <PageSeo
+      title="A confident start for every child"
+      description="Discover Geralqueen International School in Mgbirichi, Imo State: purposeful learning, a caring school community, and a secure family results portal."
+      schoolSchema
+    />
     <PortalHeader />
     <main>
       <section className="hero-section">

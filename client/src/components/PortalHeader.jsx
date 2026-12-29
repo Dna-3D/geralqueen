@@ -1,14 +1,15 @@
-import { ArrowRight, GraduationCap, LogOut, Menu, X } from 'lucide-react'
+import { ArrowRight, LogOut, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext.jsx'
+import SchoolCrest from './SchoolCrest.jsx'
 
 export default function PortalHeader({ portal = false }) {
   const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
   return <header className={`site-header ${portal ? 'portal-header' : ''}`}>
     <Link to="/" className="brand">
-      <span className="brand-mark"><GraduationCap size={23} strokeWidth={2.2} /></span>
+      <SchoolCrest className="brand-crest" />
       <span><b>GERALQUEEN</b><small>INTERNATIONAL SCHOOL</small></span>
     </Link>
     <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>

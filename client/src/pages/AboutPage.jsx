@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpenCheck, HeartHandshake, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo.jsx'
 import PortalHeader from '../components/PortalHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
@@ -23,6 +24,10 @@ const values = [
 
 export default function AboutPage() {
   return <div className="landing-page about-page">
+    <PageSeo
+      title="About Our School"
+      description="Learn about Geralqueen International School, our child-centered approach to learning, school values, and community in Mgbirichi, Imo State."
+    />
     <PortalHeader />
     <main>
       <section className="about-hero">

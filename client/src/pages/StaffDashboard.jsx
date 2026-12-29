@@ -3,6 +3,7 @@ import { BookOpenCheck, Check, ChevronDown, CirclePlus, FileUp, LoaderCircle, Pe
 import PortalHeader from '../components/PortalHeader.jsx'
 import { api } from '../lib/api.js'
 import { useAuth } from '../lib/AuthContext.jsx'
+import PageSeo from '../components/PageSeo.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
 const presets = {
@@ -170,6 +171,7 @@ export default function StaffDashboard() {
   function updateEntry(name, value) { setEntry((current) => ({ ...current, [name]: value })) }
 
   return <div className="portal-shell">
+    <PageSeo title="Staff Portal" description="Manage Geralqueen International School student records, assessments, and term reports." noIndex />
     <PortalHeader portal />
     <main className="dashboard-main staff-main">
       <div className="dashboard-heading">

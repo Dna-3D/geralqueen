@@ -1,3 +1,5 @@
+import SchoolCrest from './SchoolCrest.jsx'
+
 const groups = [
   ['cognitive', 'Cognitive Development'],
   ['affective', 'Affective Development'],
@@ -31,7 +33,7 @@ export default function ReportCardTemplate({ result }) {
   const avg = result.overall_average ?? (subjects.length ? total / subjects.length : 0)
   return <article className="report-card" id="report-card">
     <header className="report-head">
-      <div className="report-crest" aria-hidden="true">GQ</div>
+      <SchoolCrest className="report-crest" alt="Geralqueen International School crest" />
       <div>
         <div className="report-motto">FROM CRADLE TO CROWN</div>
         <h1>GERALQUEEN INTERNATIONAL SCHOOL</h1>

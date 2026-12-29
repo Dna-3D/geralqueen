@@ -5,6 +5,7 @@ import CheckResultForm from '../components/CheckResultForm.jsx'
 import { api } from '../lib/api.js'
 import { loadFlutterwaveCheckout } from '../lib/flutterwave.js'
 import { useAuth } from '../lib/AuthContext.jsx'
+import PageSeo from '../components/PageSeo.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
 export default function StudentDashboard() {
@@ -86,6 +87,7 @@ export default function StudentDashboard() {
     }
   }
   return <div className="portal-shell">
+    <PageSeo title="Student & Parent Portal" description="Manage result PINs and view published student reports in the Geralqueen International School family portal." noIndex />
     <PortalHeader portal />
     <main className="dashboard-main">
       <div className="dashboard-heading">

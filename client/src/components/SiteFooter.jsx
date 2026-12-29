@@ -1,12 +1,13 @@
-import { ArrowRight, GraduationCap, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import SchoolCrest from './SchoolCrest.jsx'
 
 export default function SiteFooter() {
   return <footer className="site-footer">
     <div className="footer-main">
       <div className="footer-brand">
         <Link to="/" className="brand footer-brand-link">
-          <span className="brand-mark"><GraduationCap size={22} /></span>
+          <SchoolCrest className="brand-crest" />
           <span><b>GERALQUEEN</b><small>INTERNATIONAL SCHOOL</small></span>
         </Link>
         <p>From cradle to crown — nurturing curious minds, confident learners, and kind citizens.</p>
