@@ -8,6 +8,8 @@ import { useAuth } from '../lib/AuthContext.jsx'
 import PageSeo from '../components/PageSeo.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 
+const flutterwaveEnabled = import.meta.env.VITE_FLW_ENABLED === 'true' && Boolean(import.meta.env.VITE_FLW_PUBLIC_KEY)
+
 export default function StudentDashboard() {
   const { user } = useAuth()
   const [pins, setPins] = useState([])
@@ -42,6 +44,10 @@ export default function StudentDashboard() {
     event.preventDefault()
     setError('')
     setNotice('')
+    if (!flutterwaveEnabled) {
+      setError('PIN purchases are temporarily unavailable. Student and staff portals remain available.')
+      return
+    }
     setBuying(true)
     try {
       const publicKey = import.meta.env.VITE_FLW_PUBLIC_KEY
@@ -101,11 +107,11 @@ export default function StudentDashboard() {
             <label>Academic session<input required value={session} onChange={(event) => setSession(event.target.value)} placeholder="e.g. 2025/2026" /></label>
             <label>Term<select value={term} onChange={(event) => setTerm(event.target.value)}><option>First Term</option><option>Second Term</option><option>Third Term</option></select></label>
             <div className="buy-price"><span>Result PIN</span><strong>₦{pinPrice}</strong></div>
-            <button className="button button-primary full-button" disabled={buying}>{buying ? <><LoaderCircle className="spin" size={17} /> Connecting to checkout…</> : <>Continue to secure checkout <ExternalLink size={16} /></>}</button>
+            <button className="button button-primary full-button" disabled={buying || !flutterwaveEnabled}>{buying ? <><LoaderCircle className="spin" size={17} /> Connecting to checkout…</> : flutterwaveEnabled ? <>Continue to secure checkout <ExternalLink size={16} /></> : 'PIN purchases temporarily paused'}</button>
           </form>
           {error && <p className="form-error" role="alert">{error}</p>}
           {notice && <p className="payment-notice" role="status">{notice}</p>}
-          <div className="secure-note"><ShieldCheck size={15} /> Payment is securely processed by Flutterwave.</div>
+          <div className="secure-note"><ShieldCheck size={15} /> {flutterwaveEnabled ? 'Payment is securely processed by Flutterwave.' : 'Existing PINs remain available for result checks.'}</div>
         </section>
         <section className="wallet panel">
           <div className="panel-heading"><span className="panel-icon"><KeyRound size={19} /></span><div><h2>My PIN wallet</h2><p>Your purchased PINs and remaining checks.</p></div><span className="count-pill">{pins.length} {pins.length === 1 ? 'PIN' : 'PINS'}</span></div>
@@ -119,7 +125,7 @@ export default function StudentDashboard() {
               <div className="pin-uses"><strong>{Math.max(0, pin.max_uses - pin.uses_count)}</strong><small>checks left</small></div>
               <button className="copy-pin" title="Copy PIN" onClick={() => navigator.clipboard.writeText(pin.pin_code)}><ArrowDownToLine size={16} /></button>
             </article>)}
-          </div> : <div className="empty-state"><KeyRound size={23} /><span>No PINs yet. Purchase a PIN to check a result.</span></div>}
+          </div> : <div className="empty-state"><KeyRound size={23} /><span>{flutterwaveEnabled ? 'No PINs yet. Purchase a PIN to check a result.' : 'No PINs are linked to this account yet.'}</span></div>}
         </section>
       </div>
       <div className="section-divider"><div><span className="eyebrow">A MOMENT TO REFLECT</span><h2>Check your report card</h2></div><span className="section-hint"><CircleHelp size={15} /> Your PIN is valid for one term and session.</span></div>

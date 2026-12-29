@@ -11,6 +11,7 @@ const benefits = [
 ]
 const pinPrice = Number(import.meta.env.VITE_PIN_PRICE || 1000)
 const formattedPinPrice = new Intl.NumberFormat('en-NG').format(pinPrice)
+const flutterwaveEnabled = import.meta.env.VITE_FLW_ENABLED === 'true' && Boolean(import.meta.env.VITE_FLW_PUBLIC_KEY)
 
 export default function LandingPage() {
   return <div className="landing-page">
@@ -28,7 +29,7 @@ export default function LandingPage() {
           <p>Give your child a confident beginning: purposeful learning, a caring school community, and the space to grow from cradle to crown.</p>
           <div className="hero-buttons">
             <Link to="/check-result" className="button button-primary">Check a result <ArrowRight size={17} /></Link>
-            <Link to="/login" className="button button-light">Buy a result PIN <KeyRound size={17} /></Link>
+            <Link to="/login?role=student" className="button button-light">{flutterwaveEnabled ? 'Buy a result PIN' : 'Student & parent login'} <KeyRound size={17} /></Link>
           </div>
           <div className="hero-note"><span className="avatar-stack"><i>G</i><i>Q</i><i>+</i></span><span>A thoughtful choice for every child's next chapter.</span></div>
         </div>
@@ -60,8 +61,8 @@ export default function LandingPage() {
         </div>
       </section>
       <section className="pin-section">
-        <div><span className="eyebrow">SIMPLE, SECURE ACCESS</span><h2>One PIN. A clearer picture.</h2><p>Each result PIN is tied to a term and session. Your PIN can be used up to three times and is bound to the first admission number entered.</p><ul><li><Check size={16} /> Protected by a verified payment</li><li><Check size={16} /> View and print the full report card</li></ul></div>
-        <div className="price-card"><span className="price-label">RESULT ACCESS PIN</span><div className="price">₦{formattedPinPrice} <small>/ PIN</small></div><p>Secure online checkout · up to 3 checks</p><Link className="button button-primary" to="/login?role=student">Get your PIN <ArrowRight size={16} /></Link><span className="price-lock"><ShieldCheck size={14} /> Secure checkout via Flutterwave</span></div>
+        <div><span className="eyebrow">SIMPLE, SECURE ACCESS</span><h2>One PIN. A clearer picture.</h2><p>Each result PIN is tied to a term and session. Your PIN can be used up to three times and is bound to the first admission number entered.</p><ul><li><Check size={16} /> {flutterwaveEnabled ? 'Protected by a verified payment' : 'Existing PINs still work for result checks'}</li><li><Check size={16} /> View and print the full report card</li></ul></div>
+        <div className="price-card"><span className="price-label">RESULT ACCESS PIN</span><div className="price">{flutterwaveEnabled ? <>₦{formattedPinPrice} <small>/ PIN</small></> : 'TEMPORARILY PAUSED'}</div><p>{flutterwaveEnabled ? 'Secure online checkout · up to 3 checks' : 'New PIN purchases are temporarily unavailable. Student and staff portal access remains open.'}</p><Link className="button button-primary" to="/login?role=student">{flutterwaveEnabled ? 'Get your PIN' : 'Open student portal'} <ArrowRight size={16} /></Link>{flutterwaveEnabled && <span className="price-lock"><ShieldCheck size={14} /> Secure checkout via Flutterwave</span>}</div>
       </section>
     </main>
     <SiteFooter />

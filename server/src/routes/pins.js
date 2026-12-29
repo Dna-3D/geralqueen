@@ -20,6 +20,9 @@ const paymentSchema = z.object({
 
 router.post('/initialize', authenticate, async (req, res, next) => {
   try {
+    if (!env.FLW_ENABLED) {
+      return res.status(503).json({ error: 'Flutterwave PIN purchases are temporarily disabled.' })
+    }
     if (!['student', 'staff', 'admin'].includes(req.user.role)) {
       return res.status(403).json({ error: 'Your account cannot purchase a PIN.' })
     }
@@ -50,6 +53,9 @@ router.post('/initialize', authenticate, async (req, res, next) => {
 
 router.post('/webhook', async (req, res, next) => {
   try {
+    if (!env.FLW_ENABLED) {
+      return res.status(503).json({ error: 'Flutterwave payments are temporarily disabled.' })
+    }
     const received = req.get('verif-hash') || ''
     const expectedBuffer = Buffer.from(env.FLW_SECRET_HASH)
     const receivedBuffer = Buffer.from(received)
